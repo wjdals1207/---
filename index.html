@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대학 학과정보 검색</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="student-badge">
+        <span class="badge-label">학번</span>
+        <span class="badge-value">1104</span>
+        <span class="badge-sep">|</span>
+        <span class="badge-label">이름</span>
+        <span class="badge-value">이정민</span>
+      </div>
+      <div class="header-title-wrap">
+        <h1 class="site-title">대학 학과정보<br /><em>검색 시스템</em></h1>
+        <p class="site-sub">한국대학교육협의회 공공데이터 기반</p>
+      </div>
+    </div>
+    <div class="header-deco"></div>
+  </header>
+
+  <!-- SEARCH SECTION -->
+  <main class="main-content">
+    <section class="search-section">
+      <div class="search-box">
+        <div class="input-row">
+          <div class="input-group">
+            <label for="schoolName">대학명</label>
+            <input type="text" id="schoolName" placeholder="예) 서울대학교" />
+          </div>
+          <div class="input-group">
+            <label for="majorName">학과명</label>
+            <input type="text" id="majorName" placeholder="예) 컴퓨터" />
+          </div>
+          <div class="input-group">
+            <label for="pageSize">결과 수</label>
+            <select id="pageSize">
+              <option value="10">10개</option>
+              <option value="20" selected>20개</option>
+              <option value="50">50개</option>
+            </select>
+          </div>
+        </div>
+        <button id="searchBtn" class="search-btn">
+          <span>검색하기</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STATUS / LOADER -->
+    <div id="statusMsg" class="status-msg hidden"></div>
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>데이터를 불러오는 중입니다…</p>
+    </div>
+
+    <!-- RESULTS -->
+    <section id="resultsSection" class="results-section hidden">
+      <div class="results-header">
+        <h2>검색 결과</h2>
+        <span id="resultCount" class="result-count"></span>
+      </div>
+      <div id="resultsGrid" class="results-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>출처: 한국대학교육협의회 공공데이터포털 &nbsp;|&nbsp; 학번 1104 이정민</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
